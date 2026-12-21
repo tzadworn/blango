@@ -45,6 +45,15 @@ class Dev(Configuration):
     
     ACCOUNT_ACTIVATION_DAYS = 7
 
+    SITE_ID = 1
+    ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+    ACCOUNT_EMAIL_REQUIRED = True
+    ACCOUNT_USERNAME_REQUIRED = False
+    ACCOUNT_AUTHENTICATION_METHOD = "email"
+
+    ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 
     # Application definition
 
@@ -54,12 +63,17 @@ class Dev(Configuration):
         'django.contrib.contenttypes',
         'django.contrib.sessions',
         'django.contrib.messages',
+        "django.contrib.sites",
         'django.contrib.staticfiles',
         'crispy_forms',
         'crispy_bootstrap5',
         "debug_toolbar",
         'blog',
         'blango_auth',
+        "allauth",
+        "allauth.account",
+        "allauth.socialaccount",
+        "allauth.socialaccount.providers.google",
     ]
 
     MIDDLEWARE = [
